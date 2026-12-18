@@ -57,7 +57,7 @@
       <div class="en-title">元素 · 英文原名 · 中文译名</div>
       <p>15 种元素龙（每种元素 3 种）。游戏还计划加入 3 种隐藏的「顶级龙族」作为终局内容——全部 18 种都属于本体，无需额外付费。</p>
     </div>
-    <div class="dragon-hint" id="dragonHint"><span class="dragon-hint-dot"></span>点击任意龙种卡片，查看对应的物种设定图；再点一下图片或空白处收回。</div>
+    <div class="dragon-hint" id="dragonHint"><span class="dragon-hint-dot"></span>点击任意龙种卡片，查看对应的物种设定图与《龙族百科》文字；再点一下图片或空白处收回。</div>
     <div class="dragon-grid" id="dragonGrid"></div>
     <div class="dragon-note" id="dragonNote"></div>
   </section>
@@ -132,12 +132,26 @@
       <div class="dragon-modal-loading" id="dragonModalLoading">图片载入中…</div>
       <img id="dragonModalImg" alt="" hidden>
     </div>
-    <div class="dragon-modal-meta">
-      <div class="dragon-modal-kicker" id="dragonModalKicker">DRAGON CODEX · 物种设定图</div>
-      <h3 id="dragonModalTitle"></h3>
-      <div class="dragon-modal-sub" id="dragonModalSub"></div>
-      <p class="dragon-modal-tip">再点一下图片或空白处收回 · Esc</p>
-    </div>
+    <article class="dragon-lore" id="dragonLore">
+      <header class="dragon-lore-head">
+        <div class="dragon-modal-kicker" id="dragonModalKicker">DRAGON CODEX · 物种设定图与龙族百科</div>
+        <h3 id="dragonModalTitle"></h3>
+        <div class="dragon-modal-sub" id="dragonModalSub"></div>
+      </header>
+      <dl class="lore-facts" id="dragonLoreFacts"></dl>
+      <section class="lore-section">
+        <h4 class="lore-heading">物种描述</h4>
+        <div class="lore-prose" id="dragonLoreDescription"></div>
+      </section>
+      <section class="lore-section">
+        <h4 class="lore-heading">特殊能力</h4>
+        <div class="lore-prose" id="dragonLoreAbility"></div>
+      </section>
+      <footer class="dragon-lore-foot">
+        <span>文字：The Wings of Dawn 龙族百科 · 联合制作人翻译</span>
+        <span class="dragon-modal-tip">点击图片或空白处收回 · Esc</span>
+      </footer>
+    </article>
   </div>
 </div>
 <a id="toTop" href="#top" aria-label="回到顶部" title="回到顶部">↑</a>

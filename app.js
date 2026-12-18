@@ -139,7 +139,8 @@
       '共 ' + data.stats.sections + ' 章 · ' + data.stats.questions + ' 个问答 · ' + data.stats.tables + ' 张对照表格 · ' + data.stats.dragons + ' 种元素龙 · ' + data.stats.glossary + ' 条术语。',
       '表格按原文的对照关系保留为真正的表格：3.1 的资料描述区有 2 张（环境恢复、资源恢复），问答答案里还有 11 张（无翼龙形态、成长时间、元素特性、增益、减益、龙种能力、群体上限、蛋数、色素突变、游牧龙上限、聊天频道）。原文有表头的照录；少数原文没有表头的对照块，本站加了列名方便阅读（不增删原文内容）。',
       '3.1 开头的说明段落、小标题与表格属于「资料描述」，与下方的「问答」分开展示：描述直接展开阅读，问答采用折叠卡片。',
-      '龙种图来自你提供的 wod.zip（Discord About the Dragons 系列，15 张，942×1283）：点击任意龙种卡片弹出对应物种设定图，点图片或空白处收回，Esc 也可关闭。',
+      '龙种图来自你提供的 wod.zip（Discord About the Dragons 系列，15 张，942×1283）：点击任意龙种卡片，左侧显示设定图，右侧并排显示《The Wings of Dawn 龙族百科》对应条目（学名、体型、元素、形态、食性、物种描述、特殊能力）。点图片或空白处收回，Esc 也可关闭。',
+      '龙族百科文字由另一位联合制作人翻译，来源文件为《The Wings of Dawn 龙族百科.docx》。按中文龙名与图片逐一对齐；该文档把光织龙的英文写作 Lunamira，而官方设定图/原对照表为 Lumanira，本站按中文名对齐并用 Lumanira。',
       '原文龙种特殊能力表只列出 14 种龙，未列出泅翼龙（Ardeun）的条目；本表按原文照录。',
       '原文档本身有 2 组重复问答（「龙族的成长需要很长时间吗？」「如何解锁新的龙族？」），本站按原样保留，没有擅自合并或删改。',
       '原文档没有 5.1 小标题（直接从第 5 章跳到 5.2 AI 生物），本站按原结构显示。',
@@ -241,9 +242,21 @@
       lastTrigger = trigger || null;
       modal.hidden = false;
       document.body.classList.add('modal-open');
-      $('#dragonModalKicker').textContent = 'DRAGON CODEX · ' + d.element + '元素 · TIER ' + d.tier;
+      const lore = d.lore || {};
+      $('#dragonModalKicker').textContent = 'DRAGON CODEX · ' + d.element + '元素 · TIER ' + d.tier + ' · 物种设定图 + 龙族百科';
       $('#dragonModalTitle').textContent = d.zh;
-      $('#dragonModalSub').textContent = d.en + ' · ' + d.element + '元素龙 · 物种设定图（942 × 1283）';
+      $('#dragonModalSub').textContent = d.en + ' · ' + d.element + '元素龙';
+      const facts = [
+        { k: '学名', v: lore.scientificName, wide: true, cls: 'latin' },
+        { k: '体型', v: lore.size },
+        { k: '元素', v: lore.element },
+        { k: '形态', v: lore.form, wide: true },
+        { k: '食性', v: lore.diet, wide: true }
+      ].filter((x) => x.v);
+      $('#dragonLoreFacts').innerHTML = facts.map((x) => '<div class="lore-fact' + (x.wide ? ' wide' : '') + '"><dt>' + esc(x.k) + '</dt><dd' + (x.cls ? ' class="' + x.cls + '"' : '') + '>' + esc(x.v) + '</dd></div>').join('');
+      $('#dragonLoreDescription').innerHTML = (lore.description || []).map((t) => '<p>' + esc(t) + '</p>').join('');
+      $('#dragonLoreAbility').innerHTML = (lore.ability || []).map((t) => '<p>' + esc(t) + '</p>').join('');
+      $('#dragonLore').scrollTop = 0;
       img.hidden = true;
       loading.hidden = false;
       loading.textContent = '图片载入中…';
