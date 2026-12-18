@@ -7,7 +7,7 @@
 - 仓库：https://github.com/AguLonKing/wings-of-dawn-faq
 - 来源：https://docs.qq.com/doc/DY1JRcXpJR0xpZnV5
 - 原文更新：2024-10-22 ｜ 汉化状态：汉化修订中，更新日期 2026-12-18
-- 本站整理：2026-12-19 ｜ v2：表格还原 + 描述/问答分离 + 龙种设定图
+- 本站整理：2026-12-19 ｜ v2：表格还原 + 描述/问答分离 + 龙种设定图 ｜ v3：龙族百科图文并排
 
 ## 目录结构
 
@@ -15,7 +15,7 @@
 index.html            页面骨架
 styles.css            深空 / 极光 / 玻璃卡 / 表格 / modal 样式
 app.js                取数渲染、搜索、按章筛选、表格 / 描述块、龙图 modal、星野 canvas
-data/faq.json         v2 结构化 FAQ：6 章 / 152 问 / 13 张表 / 15 龙（含 image 字段）/ 42 术语
+data/faq.json         结构化 FAQ：6 章 / 152 问 / 13 张表 / 15 龙（含 image + lore）/ 42 术语
 data/site.json        站点元信息
 assets/logo.svg       黎明之翼徽记（自制 SVG）
 assets/dragons/*.webp 15 张龙种设定图（来自 wod.zip，942×1283，WebP q84）
@@ -51,6 +51,16 @@ README.md
 - 已按图中 Name 字段核对：Fire T1 Valhad、T2 Dustrius、T3 Vulgan；Ice T1 Lumanira、T2 Celevrix、T3 Icy Crown；Water T1 Ardeun、T2 Aquaros、T3 Thalassic Song；Acid T1 Vitreus、T2 Noctura、T3 Truffle；Lightning T1 Kirin、T2 Prawn Reaper、T3 Exo。
 - 转为 `assets/dragons/<英文名 slug>.webp`（942×1283，q84，15 张共约 2.64MB），`dragonTable[].image` 指向它，另有 `source` / `tier` / width / height。
 - 点击任意龙种卡片 → `#dragonModal` 弹出设定图；点击图片/空白处收回（Esc 也可）；关闭后焦点回到原卡片，`aria-expanded` 正确切换。
+
+## 龙族百科文字（v3，与图片并排）
+
+- 来源：`D:\QQ\保存文件\The Wings of Dawn 龙族百科.docx`（另一位联合制作人翻译，15 只龙各一页）
+- `build_dragon_lore.py` 解析 docx：每个 Heading 1 龙名下依次为「基础资料」两行、1 张图、`物种描述`、`特殊能力`。
+- `data/faq.json` 的 `dragonTable[].lore`：
+  `{ scientificName, size, element, form, diet, description:[...], ability:[...], documentName, nameEnFromDoc }`。
+- 按中文龙名与现有 15 条 `dragonTable` 逐一对齐，已断言 15/15 匹配、元素一致、每条都有 5 项基础资料、描述段、能力段。
+- 文档把光织龙英文写作 `Lunamira`；官方设定图/原对照表是 `Lumanira`。本站按中文名对齐，展示用 `Lumanira`，`lore.documentName` 保留 `光织龙（Lunamira）`。
+- 弹窗：桌面 1250×880 两栏，**左边大图、右边百科文字**（标题、学名/体型/元素/形态/食性、物种描述、特殊能力、来源脚注）；右侧独立滚动。≤900px 自动改为图上文下单栏、整窗滚动。
 
 ## 功能
 
