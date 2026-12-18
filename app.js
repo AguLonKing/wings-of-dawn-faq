@@ -308,8 +308,21 @@
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }, { threshold: .08 });
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
     els.forEach((e) => io.observe(e));
+    // Safety net: a very tall section (e.g. #faq on a phone) can never reach a ratio threshold,
+    // and some mobile webviews skip IntersectionObserver callbacks. Reveal anything that
+    // intersects the viewport on scroll/resize (and once shortly after load) regardless.
+    const safety = () => {
+      for (const e of els) {
+        if (e.classList.contains('in')) continue;
+        const r = e.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { e.classList.add('in'); io.unobserve(e); }
+      }
+    };
+    addEventListener('scroll', safety, { passive: true });
+    addEventListener('resize', safety);
+    setTimeout(safety, 1200);
   }
 
   function initTilt() {
