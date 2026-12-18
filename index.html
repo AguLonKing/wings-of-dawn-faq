@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黎明之翼 · FAQ 汉化 | The Wings of Dawn</title>
+<meta name="description" content="The Wings of Dawn（黎明之翼）社区 FAQ 汉化：开发进度、龙族与人类玩法、游戏环境、龙种对照与术语表。152 个问答可搜索。">
+<meta name="theme-color" content="#06111b">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+<div id="readbar" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt=""><span>黎明之翼 FAQ<small>THE WINGS OF DAWN · 汉化</small></span></a>
+  <nav aria-label="主导航"><a href="#intro">简介</a><a href="#dragons">龙种</a><a href="#chapters">章节</a><a href="#faq">问答</a><a href="#glossary">术语</a><a href="#disclaimer">声明</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span>COMMUNITY FAQ · FAN TRANSLATION · 星海工坊式资料站</div>
+      <h1>黎明之翼，<br><em>把答案写在星图上。</em></h1>
+      <p class="lead">《The Wings of Dawn》是一款以龙族与人类为主角的中世纪生存游戏。这份社区 FAQ 汉化，把开发、龙族、人类、环境与其他常见问题，收进一张可以搜索、可以慢慢读的星图。</p>
+      <div class="hero-actions">
+        <a class="jelly primary" href="#faq">开始阅读 FAQ <span>↘</span></a>
+        <button class="jelly ghost" id="heroSearch" type="button">搜索 152 个问题 <span>⌕</span></button>
+        <a class="jelly ghost" href="#dragons">先看龙种对照 <span>✦</span></a>
+      </div>
+      <div class="hero-stats" id="heroStats" aria-label="内容统计"></div>
+      <div class="micro" id="heroMicro">社区汉化 · 资料以原文档为准</div>
+    </div>
+    <div class="hero-crest" aria-hidden="true">
+      <div class="crest-glow"></div>
+      <div class="crest-ring r1"></div><div class="crest-ring r2"></div><div class="crest-ring r3"></div>
+      <div class="crest-core"><img src="assets/logo.svg" alt=""></div>
+      <div class="crest-label">THE WINGS OF DAWN<br><span>FAQ / 中 文 汉 化</span></div>
+    </div>
+  </section>
+
+  <section id="intro" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">01 / WHAT IS THIS GAME ABOUT</div>
+      <h2 id="introTitle">游戏简介</h2>
+      <div class="en-title" id="introEn">What is this game about?</div>
+    </div>
+    <div class="intro-copy glass jelly-card" id="introParas"></div>
+  </section>
+
+  <section id="dragons" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">02 / DRAGON CODEX</div>
+      <h2>龙种名称对照表</h2>
+      <div class="en-title">元素 · 英文原名 · 中文译名</div>
+      <p>15 种元素龙（每种元素 3 种）。游戏还计划加入 3 种隐藏的「顶级龙族」作为终局内容——全部 18 种都属于本体，无需额外付费。</p>
+    </div>
+    <div class="dragon-grid" id="dragonGrid"></div>
+    <div class="dragon-note" id="dragonNote"></div>
+  </section>
+
+  <section id="chapters" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">03 / CONTENTS</div>
+      <h2>六大主题</h2>
+      <div class="en-title">SIX CHAPTERS · ONE FIELD GUIDE</div>
+      <p>从游戏开发进度到龙族与人类玩法，再到环境与其他常见问题。点任意张卡片，直接跳到对应章节。</p>
+    </div>
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </section>
+
+  <section id="faq" class="section faq-section reveal">
+    <div class="section-head">
+      <div class="kicker">04 / FREQUENTLY ASKED QUESTIONS</div>
+      <h2>问答星图</h2>
+      <div class="en-title">152 QUESTIONS · 搜索 / 按章筛选 / 展开阅读</div>
+      <p>问题按原文顺序保留。你可以在 152 条问答里搜索中文题干或答案；原文本身有 2 组重复问答，这里同样如实保留。</p>
+    </div>
+    <div class="faq-tools" id="faqTools">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="faqSearch" type="search" placeholder="搜索问题或答案…（按 / 聚焦）" aria-label="搜索问答" autocomplete="off">
+        <kbd>/</kbd>
+        <button id="searchClear" type="button" hidden>清除</button>
+      </div>
+      <div class="chip-row" id="chapterChips" role="group" aria-label="按章节筛选"></div>
+      <div class="faq-meta">
+        <span id="resultCount" aria-live="polite">正在准备问答…</span>
+        <div class="faq-buttons"><button id="expandAll" class="tiny-btn" type="button">展开全部</button><button id="collapseAll" class="tiny-btn" type="button">收起全部</button></div>
+      </div>
+    </div>
+    <div id="faqList"></div>
+    <div id="faqEmpty" class="faq-empty" hidden><b>没找到。</b><p>换个关键词试试，或者把筛选切回「全部」。</p><button id="resetSearch" class="jelly ghost" type="button">重置搜索</button></div>
+  </section>
+
+  <section id="glossary" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">05 / GLOSSARY</div>
+      <h2>附录：汉化术语参考</h2>
+      <div class="en-title">EN → 中文 · 42 TERMS</div>
+      <p>中英术语对照，方便之后查看英文原帖、Discord 讨论或自己翻译时对照。</p>
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+
+  <section id="disclaimer" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">06 / DISCLAIMER &amp; SOURCE</div>
+      <h2>免责声明与来源</h2>
+      <div class="en-title">A COMMUNITY TRANSLATION, NOT AN OFFICIAL SITE</div>
+    </div>
+    <div class="disclaimer-grid">
+      <article class="glass notice"><div class="notice-mark">!</div><div id="disclaimerParas"></div></article>
+      <aside class="glass source-card" id="sourceCard"></aside>
+    </div>
+    <div class="data-note glass">
+      <b>关于这份数据</b>
+      <ul id="dataNotes"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><span>黎明之翼 FAQ · 社区汉化资料站</span><span>来源：腾讯文档《The Wings of Dawn｜FAQ 汉化》 · <a href="#top">回到顶部 ↑</a></span></footer>
+<a id="toTop" href="#top" aria-label="回到顶部" title="回到顶部">↑</a>
+<noscript><div class="noscript">这个站点的问答由浏览器从 data/faq.json 读取渲染，请启用 JavaScript。</div></noscript>
+<script src="app.js"></script>
+</body>
+</html>
