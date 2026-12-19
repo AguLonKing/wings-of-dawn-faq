@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黎明之翼 · 网站架构与维护</title>
+<style>body{max-width:880px;margin:4% auto;padding:0 5%;font:16px/1.85 system-ui;color:#362c25;background:#fcfaf4}h1,h2{font-family:serif;color:#772f28}h1{margin:0;font-size:2.2em}h2{margin:1.7em 0 .4em;border-top:1px solid #cdb690;padding-top:.6em}small{color:#896734;letter-spacing:.13em}a{color:#842f21}code{background:#eee6d5;padding:2px 5px;overflow-wrap:anywhere}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #ded3bd;vertical-align:top}th{background:#efe9dc}table{width:100%;border-collapse:collapse}p{margin:.65em 0}li{margin:.4em 0}tr{break-inside:avoid}h2{break-after:avoid}@media print{body{font-size:11pt;margin:0;background:white;padding:0}}</style>
+<small>THE WINGS OF DAWN　 /　 DEVELOPER GUIDE　 ·　 9d64d78</small>
+<h1>黎明之翼 · 网站架构与维护</h1>
+<p><a href="https://superwhitedevil.github.io/wings-of-dawn/">访问网站</a>　·　<a href="https://github.com/superwhitedevil/wings-of-dawn/tree/9d64d78d4f15b60a8a8ffd09142387e6b13fd607">查看对应版本</a>　·　<a href="https://superwhitedevil.github.io/wings-of-dawn/#contact">联系页</a></p>
+<p>解压后打开 <code>site/index.html</code> 即可离线浏览。站点使用原生 HTML、CSS 和 JavaScript，由 GitHub Pages 托管。无需安装依赖或配置数据库。腾讯文档、Discord 和其他外部链接需联网。</p>
+<h2>01　页面如何组成</h2>
+<p>顶部导航和横幅常驻。浏览器依次执行 <code>content.js</code> 和 <code>app.js</code>。前者提供资料对象 <code>book</code>，后者读取网址中 # 后的片段并调用 <code>render()</code>，将对应内容放入 <code>main</code>。龙族详情显示在独立的 <code>dialog</code> 中。</p>
+<table><tr><th>site 目录内的文件</th><th>用途与修改位置</th></tr>
+<tr><td>index.html</td><td>导航、搜索、页脚和联系页模板。搜索 people 定位两份内联 SVG 和联系方式。</td></tr>
+<tr><td>style.css</td><td>颜色、字号、目录布局及移动端适配。末尾的 .pair 和 .person 控制联系人排版，宽度不超过 920px 时按上下排列。</td></tr>
+<tr><td>app.js</td><td>路由、问答筛选、全文检索、图鉴详情与展开收起。修改交互从这里开始。</td></tr>
+<tr><td>content.js</td><td>简介、六章 152 条问答、15 种龙、42 个术语及来源。编辑后保留 const book 赋值和正确的引号、逗号。</td></tr>
+<tr><td>dawn.webp · sigil.svg</td><td>横幅背景、导航徽章与站点图标。</td></tr>
+<tr><td>15 张龙种 WebP</td><td>与 index.html 同级。文件名以 Discord_About-the-Dragons_ 开头，大小写须一致。</td></tr></table>
+<h2>02　导航和交互</h2>
+<table><tr><th>地址片段</th><th>处理方式</th></tr>
+<tr><td>#home · #faq</td><td>首页回到顶部。常见问答默认显示第一章。</td></tr>
+<tr><td>#sec-3 · #sec-5_0</td><td>示例分别指向龙族玩法、游戏环境的第一个分类「环境与天气」。下划线后从 0 开始计数。目录和分类调用 switchChapter() 局部替换右栏，用 pushState 更新网址。保留该逻辑可避免整页跳动。</td></tr>
+<tr><td>#intro · #glossary</td><td>分别读取 intro.paragraphs 和 glossary。搜索栏输入时 results() 优先展示匹配结果，清空后恢复当前页面。按 / 聚焦，回车定位结果。</td></tr>
+<tr><td>#dragons · #dragons_火</td><td>grid() 展示全部或按元素筛选的龙种，show() 打开详情。Esc 关闭。</td></tr>
+<tr><td>#contact · #disclaimer</td><td>前者将联系人模板复制到正文区，后者展示声明、翻译来源和 Discord 目录。</td></tr></table>
+<h2>03　常用改法</h2>
+<ol><li><b>改问答。</b>在 content.js 搜索原问题。每章的 groups 包含 references 和 questions。单题的 q 是标题，answer 是段落、标题或表格组成的数组。增删时同步修改章节 questionCount 和 stats 中相关计数。调整分组时核对 links 与 Discord 目录的顺序。</li>
+<li><b>换龙图。</b>在 dragonTable 找到对应物种。img() 使用 source 并将 .png 后缀替换成 .webp。按生成的名称替换同级文件。image 字段中的旧目录路径不参与加载。lore 存放学名、分类、描述及能力。</li>
+<li><b>改联系人。</b>在 index.html 的 person 区块修改姓名与 QQ。邮箱须同步修改显示文字和 mailto 链接。头像由各自的 svg 路径直接绘制，修改颜色可调整 fill 和 stroke。公开仓库与网页都能看到联系信息，复用时先替换。</li>
+<li><b>改视觉。</b>在 style.css 搜索 --wine、--ink、--line 修改全站配色。改横幅后检查手机端标题与龙头的距离。修改脚本或样式后可递增 index.html 中对应的版本参数。</li></ol>
+<h2>04　发布与验收</h2>
+<p>把 <b>site 内部的文件</b> 放在现有仓库 main 分支根目录。保持 index.html 与图片同级。提交后在 <a href="https://github.com/superwhitedevil/wings-of-dawn/actions">Actions</a> 查看 pages build and deployment，待 deploy 成功再打开线上网址。另建仓库时，在 Settings → Pages 选择 main 和根目录。</p>
+<p>发布前依次检查六章目录、分类切换、展开表格、搜索「元素储能」、打开龙种详情和联系页。分别在电脑和手机上核对邮箱、头像及页宽。出现异常时用 Git 回退对应提交，再检查部署结果。</p>
+</html>

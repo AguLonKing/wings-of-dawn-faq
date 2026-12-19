@@ -1,92 +1,42 @@
-# 黎明之翼 · FAQ 汉化站（The Wings of Dawn）
+# 黎明之翼 · 中文资料库
 
-《The Wings of Dawn｜FAQ 汉化》的社区静态资料站，参考星海工坊 `xiaoya-crafts` 的做法：
-纯静态 HTML/CSS/JS + JSON 数据，放在 GitHub 仓库里，用 GitHub Pages 直接发布（不需要后端，也不需要 GitHub Actions）。
+The Wings of Dawn 社区汉化资料站，现为联合制作人搭建并发布的新版原生静态站（羊皮纸 / 酒红 / 龙族典籍风格）。
+纯 HTML + CSS + JS，无构建步骤，GitHub Pages 直接托管。
 
-- 线上地址：https://agulonking.github.io/wings-of-dawn-faq/
-- 仓库：https://github.com/AguLonKing/wings-of-dawn-faq
-- 来源：https://docs.qq.com/doc/DY1JRcXpJR0xpZnV5
-- 原文更新：2024-10-22 ｜ 汉化状态：汉化修订中，更新日期 2026-12-18
-- 本站整理：2026-12-19 ｜ v2：表格还原 + 描述/问答分离 + 龙种设定图 ｜ v3：龙族百科图文并排
+- 线上：https://agulonking.github.io/wings-of-dawn-faq/
+- 来源版本：https://superwhitedevil.github.io/wings-of-dawn/
+- 对应源提交：`9d64d78d4f15b60a8a8ffd09142387e6b13fd607`
+- 维护指南：`WOD-Architecture.html`（架构、改法、验收）
+- 备用参考：`#disclaimer` 的「资料来源与声明」里保留原站链接与 Discord 目录
 
-## 目录结构
+## 文件
 
 ```
-index.html            页面骨架
-styles.css            深空 / 极光 / 玻璃卡 / 表格 / modal 样式
-app.js                取数渲染、搜索、按章筛选、表格 / 描述块、龙图 modal、星野 canvas
-data/faq.json         结构化 FAQ：6 章 / 152 问 / 13 张表 / 15 龙（含 image + lore）/ 42 术语
-data/site.json        站点元信息
-assets/logo.svg       黎明之翼徽记（自制 SVG）
-assets/dragons/*.webp 15 张龙种设定图（来自 wod.zip，942×1283，WebP q84）
-.nojekyll             让 GitHub Pages 不做 Jekyll 处理
+index.html        页头、横幅、搜索、contact 模板、<dialog> 骨架
+style.css         羊皮纸/酒红主题与响应式（文件名是单数 style.css）
+app.js            hash 路由、章节切换、搜索、展开、龙种详情 dialog
+content.js        const book = {...}：简介、六章 152 问、15 龙 lore、42 术语等
+sigil.svg        站点图标
+dawn.webp        横幅背景
+Discord_About-the-Dragons_*.webp   15 张龙种图（与 index.html 同级）
+WOD-Architecture.html              原版《网站架构与维护》指南
+.nojekyll         GitHub Pages 不做 Jekyll 处理
 README.md
 ```
 
-## v2 内容结构
+## 新站结构要点
 
-`data/faq.json` 的每一章 → `groups`（子节/总览）里有两类内容：
+- hash 路由：`#home`、`#faq`、`#sec-3`、`#sec-5_0`（章节_分类，下划线后从0计数）、`#intro`、`#dragons`、`#dragons_火`、`#glossary`、`#contact`、`#disclaimer`
+- 目录/分类切换调用 `switchChapter()`，只替换右栏，不整页跳转
+- 搜索：题干、答案、龙种 lore、术语； `#search` 输入即搜；`/` 聚焦；回车定位结果
+- 龙种图鉴：点击 `<button data-id>` → `dialog.showModal()` 展示图 + 基础资料 + 物种描述 + 特殊能力
+- 六章 152 问、13 张表、15 龙、42 术语的数据都在 `content.js` 的 `book` 中；`image` 字段是旧路径（不使用），实际加载用 `source.replace('.png','.webp')`
+- 联系人模板在 `index.html` 的 `<template id="people">`（白铮、阿骨 + 各自 SVG 头像）
 
-- `references`：**资料描述**，固定内容，直接展开，不是问答。3.1 的说明段落、小标题、
-  「元素储能恢复方式」和 2 张表都在这里。页面用金色 `DESCRIPTION · 资料描述` 卡 + “Q&A · 问答” 分隔条与问答区分。
-- `questions`：真正的问答 `{q, answer}`，页面用折叠卡片显示。
+## 版本 / 备份
 
-`answer` / `references` 是 rich blocks：
-- `{type:'p', text}` 段落
-- `{type:'h', text, level}` 资料小标题
-- `{type:'note', text}` 说明
-- `{type:'table', title, columns, rows, note, variant}` 真表格：`columns` 为表头，`rows` 为二维数组，单元格可含 `\n` 多段。
+2026-12-19 以联合制作人发布的新版替换了本仓库原先的「黎明之翼 FAQ」v3.4 站点。
+替换前已备份（不在部署目录内）：
 
-### 13 张对照表（不含文首龙种表与附录术语表）
-
-3.1 资料区（2）：`env` 环境恢复、`resource` 资源恢复。
-问答答案（11）：`forms` 无翼/无足龙形态、`growth` 成长时间、`elements` 五种元素特性、`buffs` 增益、`debuffs` 减益、`abilities` 14 种龙的特殊能力、`groupsize` 群体上限、`eggs` 每窝蛋数、`pigment` 色素突变、`nomad` 游牧龙数量上限、`channels` 聊天频道。
-
-- 原文表头照录；原文没有表头的对照块（元素特性、增益/减益、能力表），本站加了列名方便阅读（`addedColumns:true`，不改原文内容）。
-- 转换脚本 `build_faq_v2.py` 把每个答案/描述块扁平化后与 v1 原文字逐项比对，必须完全一致才写文件。
-
-## 龙种设定图（点卡片弹出 / 再点收回）
-
-- 来自用户提供的 `wod.zip` 的 15 张 `Discord_About-the-Dragons_<元素>_Tier-<1..3>.png`
-- 已按图中 Name 字段核对：Fire T1 Valhad、T2 Dustrius、T3 Vulgan；Ice T1 Lumanira、T2 Celevrix、T3 Icy Crown；Water T1 Ardeun、T2 Aquaros、T3 Thalassic Song；Acid T1 Vitreus、T2 Noctura、T3 Truffle；Lightning T1 Kirin、T2 Prawn Reaper、T3 Exo。
-- 转为 `assets/dragons/<英文名 slug>.webp`（942×1283，q84，15 张共约 2.64MB），`dragonTable[].image` 指向它，另有 `source` / `tier` / width / height。
-- 点击任意龙种卡片 → `#dragonModal` 弹出设定图；点击图片/空白处收回（Esc 也可）；关闭后焦点回到原卡片，`aria-expanded` 正确切换。
-
-## 龙族百科文字（v3，与图片并排）
-
-- 来源：`D:\QQ\保存文件\The Wings of Dawn 龙族百科.docx`（另一位联合制作人翻译，15 只龙各一页）
-- `build_dragon_lore.py` 解析 docx：每个 Heading 1 龙名下依次为「基础资料」两行、1 张图、`物种描述`、`特殊能力`。
-- `data/faq.json` 的 `dragonTable[].lore`：
-  `{ scientificName, size, element, form, diet, description:[...], ability:[...], documentName, nameEnFromDoc }`。
-- 按中文龙名与现有 15 条 `dragonTable` 逐一对齐，已断言 15/15 匹配、元素一致、每条都有 5 项基础资料、描述段、能力段。
-- 文档把光织龙英文写作 `Lunamira`；官方设定图/原对照表是 `Lumanira`。本站按中文名对齐，展示用 `Lumanira`，`lore.documentName` 保留 `光织龙（Lunamira）`。
-- 弹窗：桌面 1250×880 两栏，**左边大图、右边百科文字**（标题、学名/体型/元素/形态/食性、物种描述、特殊能力、来源脚注）；右侧独立滚动。≤900px 自动改为图上文下单栏、整窗滚动。
-
-## 功能
-
-- 6 章、152 个问答（含原文档 2 组重复问答，按原样保留）
-- 3.1 的资料描述直接展开，与问答分隔
-- 搜索题干 + 答案 + 表格单元格；命中高亮；多词 AND；按章筛选；`/` 聚焦；Esc 清空
-- 展开全部 / 收起全部；搜索命中 ≤25 条自动展开
-- 15 种元素龙卡片（点击看设定图）、15 张 WebP 图片
-- 42 条中英术语对照
-- 星空 canvas + 滚动 reveal + 阅读进度条 + 回到顶部
-- 响应式：390px 下表格在容器内横向滚动，不撑宽页面；modal 适配手机
-
-## 本地预览
-
-```powershell
-cd sites\wings-of-dawn-faq
-python -m http.server 8765
-# http://127.0.0.1:8765/
-```
-
-不能直接双击 index.html 用 file:// 打开（浏览器会禁止 fetch JSON）。
-
-## 更新 / 发布
-
-- 直接改仓库文件并 commit 到 main，GitHub Pages 会自动构建。
-- 原始转换脚本在工作区 `docs\wings-faq\`：
-  - `build_faq_v2.py`（v1→v2 表格/描述结构；断言内容等价）
-  - `build_dragon_images.py`（wod.zip 图片 → WebP + 映射到 dragonTable）
-- 原文档如果继续修订，本网站不会自动同步，需要重新抓取并更新 `data/faq.json`。
+- 工作区 `backups\wings-of-dawn-20261219\`：旧站完整 zip（23 文件）、新站原始 `WOD-Source.zip`、线上快照 zip、原架构指南、`backup-manifest.json` 和 `README_BACKUP.md`
+- 旧站最后 commit：`6b0abfd`
